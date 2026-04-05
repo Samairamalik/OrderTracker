@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Order Tracker // Dashboard</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div class="bg-layer"></div>
+<div class="page-wrap">
+
+  <nav class="nav">
+    <div class="nav-brand">
+      <span class="brand-title">Order Tracker System</span>
+      <span class="brand-sub">TERMINAL_01</span>
+    </div>
+    <ul class="nav-links">
+      <li><a th:href="@{/}" class="active">Dashboard</a></li>
+      <li><a th:href="@{/orders}">Orders</a></li>
+      <li><a th:href="@{/place-order}">Place Order</a></li>
+      <li><a th:href="@{/track}">Track</a></li>
+    </ul>
+    <div class="nav-status">
+      <span class="status-label">Global Status</span>
+      <span class="status-value"><span class="status-dot"></span><span id="live-time">NODE_ACTIVE</span></span>
+    </div>
+  </nav>
+
+  <main class="content">
+
+    <div class="hero fade-up fade-up-1">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-corner tl"></div>
+      <div class="hero-corner tr"></div>
+      <div class="hero-corner bl"></div>
+      <div class="hero-corner br"></div>
+      <div class="hero-content">
+        <div class="hero-tag">// System Overview</div>
+        <h2>Order Processing Unit</h2>
+        <div class="hero-sub">Multithreaded pipeline — each order runs in its own thread</div>
+      </div>
+    </div>
+
+    <div class="stats-grid fade-up fade-up-2">
+      <div class="card">
+        <div class="card-label">Total Orders</div>
+        <div class="card-value" id="live-order-count" th:text="${totalOrders}">0</div>
+        <div class="card-sub">All time</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Active Orders</div>
+        <div class="card-value" id="live-active" th:text="${statusCounts.get('active')}">0</div>
+        <div class="card-sub">In pipeline</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Delivered</div>
+        <div class="card-value" style="color:var(--green)" th:text="${statusCounts.get('DELIVERED')}">0</div>
+        <div class="card-sub">Completed</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Total Revenue</div>
+        <div class="card-value" id="live-revenue" th:text="|₹${totalRevenue}|">₹0.00</div>
+        <div class="card-sub">INR</div>
+      </div>
+    </div>
+
+    <div class="fade-up fade-up-3">
+      <div class="section-title">Recent Orders</div>
+
+      <div th:if="${recentOrders.size() == 0}" class="empty-state">
+        No orders yet —
+        <a th:href="@{/place-order}" style="color:var(--gold)">place the first one</a>
+      </div>
+
+      <div th:if="${recentOrders.size() > 0}" class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Item</th>
+              <th>Qty</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Placed At</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="order : ${recentOrders}">
+              <td class="td-mono copy-id text-gold" th:text="${order.orderId}"></td>
+              <td th:text="${order.customerName}"></td>
+              <td th:text="${order.itemName}"></td>
+              <td class="td-mono" th:text="${order.quantity}"></td>
+              <td class="td-mono" th:text="|₹${#numbers.formatDecimal(order.totalPrice,1,2)}|"></td>
+              <td>
+                <span class="badge" th:data-status-color="${order.status.hexColor}">
+                  <span class="badge-dot"></span>
+                  <span th:text="${order.status.displayName}"></span>
+                </span>
+              </td>
+              <td class="td-mono text-dim" th:text="${order.timestamp}"></td>
+              <td><a class="btn btn-ghost" th:href="@{'/track/' + ${order.orderId}}">Track →</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="flex gap-2 mt-3 fade-up fade-up-4">
+      <a th:href="@{/place-order}" class="btn btn-primary">+ New Order</a>
+      <a th:href="@{/orders}"      class="btn btn-outline">View All Orders</a>
+      <a th:href="@{/track}"       class="btn btn-ghost">Track Order</a>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-left"><span class="foot-dot"></span>NETWORK_SECURE // LAT: 12.9716 // LON: 77.5946</div>
+    <div class="footer-right">V.1.0.0_PRIME</div>
+  </footer>
+
+</div>
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

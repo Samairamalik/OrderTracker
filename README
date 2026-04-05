@@ -1,0 +1,14 @@
+Vibecoded, Not deployed to cloud
+OOSD Mini-project
+
+TO RUN:
+
+# 1.  Make sure you have Java 17+ and Maven installed
+java -version
+mvn -version
+
+# 3. Run
+mvn spring-boot:run
+
+# 4. Open browser at:
+http://localhost:8080
