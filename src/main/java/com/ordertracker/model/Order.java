@@ -1,52 +1,64 @@
 package com.ordertracker.model;
 
-import java.io.Serializable;
+import javafx.beans.property.*;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 
-// Week 1: Encapsulation  |  Week 6: Serializable
-public class Order implements Serializable {
-
-    private static final long serialVersionUID = 1L;
-
-    private final String orderId;
-    private final String customerName;
-    private final String customerEmail;
-    private final String itemName;
-    private final int    quantity;   // Week 2: stored as primitive, exposed via wrapper getter
-    private final double price;
-    private OrderStatus  status;
-    private final String timestamp;
+public class Order {
+    private final StringProperty orderId;
+    private final StringProperty customerName;
+    private final StringProperty customerEmail;
+    private final StringProperty itemName;
+    private final IntegerProperty quantity;
+    private final DoubleProperty price;
+    private final ObjectProperty<OrderStatus> status;
+    private final StringProperty timestamp;
 
     public Order(String customerName, String customerEmail,
                  String itemName, int quantity, double price) {
-        this.orderId       = "ORD-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
-        this.customerName  = customerName;
-        this.customerEmail = customerEmail;
-        this.itemName      = itemName;
-        this.quantity      = quantity;
-        this.price         = price;
-        this.status        = OrderStatus.PENDING;
-        this.timestamp     = LocalDateTime.now()
-                               .format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+        this.orderId = new SimpleStringProperty("ORD-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase());
+        this.customerName = new SimpleStringProperty(customerName);
+        this.customerEmail = new SimpleStringProperty(customerEmail);
+        this.itemName = new SimpleStringProperty(itemName);
+        this.quantity = new SimpleIntegerProperty(quantity);
+        this.price = new SimpleDoubleProperty(price);
+        this.status = new SimpleObjectProperty<>(OrderStatus.PENDING);
+        this.timestamp = new SimpleStringProperty(LocalDateTime.now()
+                .format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
     }
 
-    public String      getOrderId()       { return orderId; }
-    public String      getCustomerName()  { return customerName; }
-    public String      getCustomerEmail() { return customerEmail; }
-    public String      getItemName()      { return itemName; }
-    public Integer     getQuantity()      { return quantity; }   // Week 2: autoboxing
-    public Double      getPrice()         { return price; }      // Week 2: autoboxing
-    public OrderStatus getStatus()        { return status; }
-    public String      getTimestamp()     { return timestamp; }
+    public String getOrderId() { return orderId.get(); }
+    public StringProperty orderIdProperty() { return orderId; }
 
-    public synchronized void setStatus(OrderStatus status) {
-        if (status != null) this.status = status;
+    public String getCustomerName() { return customerName.get(); }
+    public StringProperty customerNameProperty() { return customerName; }
+
+    public String getCustomerEmail() { return customerEmail.get(); }
+    public StringProperty customerEmailProperty() { return customerEmail; }
+
+    public String getItemName() { return itemName.get(); }
+    public StringProperty itemNameProperty() { return itemName; }
+
+    public int getQuantity() { return quantity.get(); }
+    public IntegerProperty quantityProperty() { return quantity; }
+
+    public double getPrice() { return price.get(); }
+    public DoubleProperty priceProperty() { return price; }
+
+    public OrderStatus getStatus() { return status.get(); }
+    public ObjectProperty<OrderStatus> statusProperty() { return status; }
+    
+    public void setStatus(OrderStatus newStatus) {
+        if (newStatus != null) {
+            this.status.set(newStatus);
+        }
     }
 
-    // Used in templates as order.totalPrice
+    public String getTimestamp() { return timestamp.get(); }
+    public StringProperty timestampProperty() { return timestamp; }
+
     public double getTotalPrice() {
-        return price * quantity;
+        return getPrice() * getQuantity();
     }
 }

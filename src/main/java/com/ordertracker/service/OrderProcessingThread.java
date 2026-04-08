@@ -2,9 +2,8 @@ package com.ordertracker.service;
 
 import com.ordertracker.model.Order;
 import com.ordertracker.model.OrderStatus;
+import javafx.application.Platform;
 
-// Week 3: Thread creation using Thread class
-// Week 4: Thread synchronization via synchronized setStatus()
 public class OrderProcessingThread extends Thread {
 
     private final Order order;
@@ -14,32 +13,24 @@ public class OrderProcessingThread extends Thread {
         this.setName("OrderProcessor-" + order.getOrderId());
     }
 
-    // Week 3: Overriding run() method
     @Override
     public void run() {
         try {
-            // Simulate full order processing pipeline
-            // Each stage uses Thread.sleep() — Week 3
-
-            Thread.sleep(1500);
-            order.setStatus(OrderStatus.VALIDATING);
-
-            Thread.sleep(2000);
-            order.setStatus(OrderStatus.PAYMENT_PROCESSING);
-
-            Thread.sleep(2500);
-            order.setStatus(OrderStatus.CONFIRMED);
-
-            Thread.sleep(3000);
-            order.setStatus(OrderStatus.SHIPPING);
-
-            Thread.sleep(4000);
-            order.setStatus(OrderStatus.DELIVERED);
-
+            updateStatus(OrderStatus.VALIDATING, 1500);
+            updateStatus(OrderStatus.PAYMENT_PROCESSING, 2000);
+            updateStatus(OrderStatus.CONFIRMED, 2500);
+            updateStatus(OrderStatus.SHIPPING, 3000);
+            updateStatus(OrderStatus.DELIVERED, 4000);
         } catch (InterruptedException e) {
-            // If interrupted, cancel the order
-            order.setStatus(OrderStatus.CANCELLED);
+            Platform.runLater(() -> order.setStatus(OrderStatus.CANCELLED));
             Thread.currentThread().interrupt();
         }
+    }
+
+    private void updateStatus(OrderStatus status, long delay) throws InterruptedException {
+        if (delay > 0) {
+            Thread.sleep(delay);
+        }
+        Platform.runLater(() -> order.setStatus(status));
     }
 }
