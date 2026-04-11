@@ -28,9 +28,19 @@ public class OrderProcessingThread extends Thread {
     }
 
     private void updateStatus(OrderStatus status, long delay) throws InterruptedException {
+        if (order.getStatus() == OrderStatus.CANCELLED) {
+            throw new InterruptedException();
+        }
         if (delay > 0) {
             Thread.sleep(delay);
         }
-        Platform.runLater(() -> order.setStatus(status));
+        if (order.getStatus() == OrderStatus.CANCELLED) {
+            throw new InterruptedException();
+        }
+        Platform.runLater(() -> {
+            if (order.getStatus() != OrderStatus.CANCELLED) {
+                order.setStatus(status);
+            }
+        });
     }
 }
