@@ -1,0 +1,98 @@
+.app-root {
+    -fx-background-color: linear-gradient(to bottom right, #f8f5ef, #e6efe7);
+}
+
+.header-title {
+    -fx-font-family: "Avenir Next";
+    -fx-font-size: 30px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #1d3a34;
+}
+
+.header-subtitle {
+    -fx-font-family: "Helvetica Neue";
+    -fx-font-size: 13px;
+    -fx-text-fill: #3f5852;
+}
+
+.main-tabs {
+    -fx-tab-min-height: 36;
+}
+
+.tab-pane .tab-header-area .tab {
+    -fx-background-color: #d8e4dc;
+    -fx-background-radius: 10 10 0 0;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: #1f5f54;
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: white;
+    -fx-font-weight: 700;
+}
+
+.section-title {
+    -fx-font-size: 18px;
+    -fx-font-family: "Avenir Next";
+    -fx-font-weight: 700;
+    -fx-text-fill: #1d3a34;
+}
+
+.metric-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 12;
+    -fx-border-color: #b7c8bb;
+    -fx-border-radius: 12;
+}
+
+.metric-title {
+    -fx-text-fill: #6a7d73;
+    -fx-font-size: 12px;
+    -fx-font-weight: 700;
+}
+
+.metric-value {
+    -fx-text-fill: #1a473f;
+    -fx-font-size: 20px;
+    -fx-font-weight: 800;
+}
+
+.table-view {
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: #bccdc0;
+}
+
+.button {
+    -fx-cursor: hand;
+    -fx-font-weight: 700;
+    -fx-background-radius: 10;
+    -fx-padding: 8 14;
+}
+
+.primary-btn {
+    -fx-background-color: #1f5f54;
+    -fx-text-fill: white;
+}
+
+.secondary-btn {
+    -fx-background-color: #d5dfd8;
+    -fx-text-fill: #1f3c35;
+}
+
+.danger-btn {
+    -fx-background-color: #b4483b;
+    -fx-text-fill: white;
+}
+
+.ok-text {
+    -fx-text-fill: #1e6a48;
+    -fx-font-weight: 700;
+}
+
+.error-text {
+    -fx-text-fill: #a13124;
+    -fx-font-weight: 700;
+}
